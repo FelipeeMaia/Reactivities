@@ -3,6 +3,7 @@ using Application.Activities.Queries;
 using Microsoft.AspNetCore.Mvc;
 using Domain;
 using Application.Activities.DTOs;
+using Microsoft.AspNetCore.Authorization;
 
 namespace API.Controllers;
 
