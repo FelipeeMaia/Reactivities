@@ -4,17 +4,20 @@ import { NavLink } from "react-router";
 import MenuItemLink from "../shared/components/MenuItemLink";
 import { useStore } from "../../lib/hooks/useStore";
 import { Observer } from "mobx-react-lite";
+import { useAccount } from "../../lib/hooks/useAccount";
+import UserMenu from "./UserMenu";
 
 export default function NavBar() {
    const { uiStore } = useStore();
+   const { currentUser } = useAccount();
 
    return (
       <Box sx={{ flexGrow: 1 }}>
-         <AppBar position="static" 
+         <AppBar position="static"
             sx={{
                backgroundImage: 'linear-gradient(135deg, #731855 0%, #218aae 69%, #aaac20 89%)',
                position: 'relative'
-         }}>
+            }}>
             <Container maxWidth='xl'>
                <Toolbar sx={{ display: 'flex', justifyContent: 'space-between' }}>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
@@ -27,17 +30,20 @@ export default function NavBar() {
                   </Box>
                   <Box sx={{ display: 'flex', gap: 2 }}>
                      <MenuItemLink to='/activities'>Activities</MenuItemLink>
-                     <MenuItemLink to='/createActivity'>Create Activity</MenuItemLink>
                      <MenuItemLink to='/counter'>Counter</MenuItemLink>
                      <MenuItemLink to='/errors'>Errors</MenuItemLink>
                   </Box>
                   <Box>
-                     <Button
-                        onClick={() => { }}
-                        size="large"
-                        variant="contained"
-                        color="warning"
-                     >User Menu</Button>
+                     <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                        {currentUser ? (
+                           <UserMenu />
+                        ) : (
+                           <>
+                              <MenuItemLink to="/login">Login</MenuItemLink>
+                              <MenuItemLink to="/register">Register</MenuItemLink>
+                           </>
+                        )}
+                     </Box>
                   </Box>
                </Toolbar>
             </Container>
@@ -53,7 +59,7 @@ export default function NavBar() {
                         height: 4
                      }}
                   />
-               ) : null }
+               ) : null}
             </Observer>
          </AppBar >
       </Box >
